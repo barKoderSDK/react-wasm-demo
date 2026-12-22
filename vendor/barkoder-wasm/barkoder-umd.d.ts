@@ -11,6 +11,8 @@ export declare interface BKResult {
 	binaryData?: number[];
 	gs1?: number;
 	isMatched?: boolean;
+	characterSet?: string;
+	isCached?: boolean;
 	location?: {
 		p1: { x:number, y:number },
 		p2: { x:number, y:number },
@@ -21,6 +23,7 @@ export declare interface BKResult {
 	capturedBarcode?: ImageData,
 	formattedJSON?: string;
 	formattedText?: string;
+	extra?: { [key: string]: string };
 	
 	results?: {
 		barcodeTypeName: string,
@@ -28,6 +31,8 @@ export declare interface BKResult {
 		binaryData: number[],
 		gs1: number,
 		isMatched: boolean;
+		characterSet?: string;
+		isCached?: boolean;
 		location: {
 			p1: { x:number, y:number },
 			p2: { x:number, y:number },
@@ -38,6 +43,7 @@ export declare interface BKResult {
 		capturedBarcode?: ImageData,
 		formattedJSON?: string;
 		formattedText?: string;
+		extra?: { [key: string]: string };
 	}[];
 }
 
@@ -109,6 +115,16 @@ export declare enum MsiChecksumType {
 	mod1110 = 4,
 	mod11IBM = 5,
 	mod1110IBM = 6
+}
+
+export declare enum Code25ChecksumType {
+	disabled = 0,
+	enabled = 1
+}
+
+export declare enum IdDocumentMasterChecksumType {
+	disabled = 0,
+	enabled = 1
 }
 
 export declare enum UpcEanDeblur {
@@ -194,6 +210,28 @@ export declare enum BarkoderARLocationType {
 	BOUNDINGBOX = 2
 }
 
+export declare enum CameraFrameType {
+	VideoFrame = 0,
+	Canvas = 1
+}
+
+export declare interface CameraFrameOptions {
+	FrameType?: CameraFrameType;
+	CropToROI?: boolean;
+	AlwaysObtain?: boolean;
+}
+
+export declare interface LicenseCheckResult {
+	code: number;
+	message: string;
+}
+
+export declare interface LicenseInfo {
+	licensed: boolean;
+	key: LicenseCheckResult | null;
+	server: LicenseCheckResult | null;
+}
+
 export declare interface Barkoder extends EventTarget {
 	constants: {
 		
@@ -206,6 +244,10 @@ export declare interface Barkoder extends EventTarget {
 		Code39ChecksumType: typeof Code39ChecksumType,
 		
 		MsiChecksumType: typeof MsiChecksumType,
+
+		Code25ChecksumType: typeof Code25ChecksumType,
+
+		IdDocumentMasterChecksumType?: typeof IdDocumentMasterChecksumType,
 		
 		UpcEanDeblur: typeof UpcEanDeblur,
 		
@@ -231,7 +273,9 @@ export declare interface Barkoder extends EventTarget {
 		
 		BarkoderARHeaderShowMode: typeof BarkoderARHeaderShowMode,
 		
-		BarkoderARLocationType: typeof BarkoderARLocationType
+		BarkoderARLocationType: typeof BarkoderARLocationType,
+		
+		CameraFrameType: typeof CameraFrameType
 	};
   
   configureBarkoder: (barkoderConfig: object) => boolean;
@@ -240,7 +284,7 @@ export declare interface Barkoder extends EventTarget {
   setDecodingSpeed: (decodingSpeed: DecodingSpeed) => number;
   setEnabledDecoders: (...decoders: Decoders[]) => void;
   getEnabledDecoders: () => number[];
-  setUpcEanDeblur: (upcEanDeblur: UpcEanDeblur) => number;
+  setUpcEanDeblur: (upcEanDeblur: UpcEanDeblur | boolean) => number;
   getRegionOfInterest: () => { x: number, y: number, width: number, height: number };
   setRegionOfInterest: (left: number, top: number, width: number, height: number) => void;
   setLengthRange: (decoder: Decoders, minLength: number, maxLength: number) => number;
@@ -249,12 +293,12 @@ export declare interface Barkoder extends EventTarget {
   setFormatting: (formatting: Formatting) => number;
   setDuplicatesDelayMs: (duplicatesDelayMs: number) => number;
   setEncodingCharacterSet: (encodingCharacterSet: EncodingCharacterSet) => number;
-  setMulticodeCachingEnabled: (multicodeCachingEnabled: MulticodeCachingEnabled) => number;
+  setMulticodeCachingEnabled: (multicodeCachingEnabled: MulticodeCachingEnabled | boolean) => number;
   setMulticodeCachingDuration: (multicodeCachingDuration: number) => number;
   setMaximumResultsCount: (maximumResultsCount: number) => number;
-  setEnableMisshaped1D: (enableMisshaped1D: EnableMisshaped1D) => number;
-  setEnableVINRestrictions: (enableVINRestrictions: EnableVINRestrictions) => number;
-  setEnableComposite: (enableComposite: EnableComposite) => number;
+  setEnableMisshaped1D: (enableMisshaped1D: EnableMisshaped1D | boolean) => number;
+  setEnableVINRestrictions: (enableVINRestrictions: EnableVINRestrictions | boolean) => number;
+  setEnableComposite: (enableComposite: EnableComposite | boolean) => number;
   setReturnOnlyMatchedResults: (returnOnlyMatchedResults: boolean) => number;
   setMatchFilter: (matchFilter: string) => number;
   setReturnOnlyMatchedResultsAR: (returnOnlyMatchedResultsAR: boolean) => void;
@@ -289,9 +333,31 @@ export declare interface Barkoder extends EventTarget {
   setCode11ChecksumType: (code11ChecksumType: Code11ChecksumType) => number;
   setCode39ChecksumType: (code39ChecksumType: Code39ChecksumType) => number;
   setMsiChecksumType: (msiChecksumType: MsiChecksumType) => number;
-  setDatamatrixDpmModeEnabled: (dpmModeEnabled: boolean) => number;
-  setQRDpmModeEnabled: (dpmModeEnabled: boolean) => number;
-  setQRMicroDpmModeEnabled: (dpmModeEnabled: boolean) => number;
+  setDatamatrixDpmModeEnabled: (dpmModeEnabled: boolean | number) => number;
+  setQRDpmModeEnabled: (dpmModeEnabled: boolean | number) => number;
+  setQRMicroDpmModeEnabled: (dpmModeEnabled: boolean | number) => number;
+  getQRDpmModeEnabled: () => boolean;
+  getQRMicroDpmModeEnabled: () => boolean;
+  setCode25ChecksumType: (checksumType: Code25ChecksumType) => number;
+  setInterleaved25ChecksumType: (checksumType: Code25ChecksumType) => number;
+  setIata25ChecksumType: (checksumType: Code25ChecksumType) => number;
+  setMatrix25ChecksumType: (checksumType: Code25ChecksumType) => number;
+  setDatalogic25ChecksumType: (checksumType: Code25ChecksumType) => number;
+  setCoop25ChecksumType: (checksumType: Code25ChecksumType) => number;
+  getCode25ChecksumType: () => number;
+  getInterleaved25ChecksumType: () => number;
+  getIata25ChecksumType: () => number;
+  getMatrix25ChecksumType: () => number;
+  getDatalogic25ChecksumType: () => number;
+  getCoop25ChecksumType: () => number;
+  setUpcEExpandToUPCA: (expand: boolean | number) => number;
+  isUpcEExpandToUPCA: () => boolean;
+  setUpcE1ExpandToUPCA: (expand: boolean | number) => number;
+  isUpcE1ExpandToUPCA: () => boolean;
+  setQRMultiPartMergeEnabled: (enabled: boolean | number) => number;
+  isQRMultiPartMergeEnabled: () => boolean;
+  setIdDocumentMasterChecksumType?: (checksumType: IdDocumentMasterChecksumType) => number;
+  getIdDocumentMasterChecksumType?: () => number;
   setFlashEnabled: (flashEnabled: boolean) => number;
   setZoomEnabled: (zoomEnabled: boolean) => number;
   setCloseEnabled: (closeEnabled: boolean) => number;
@@ -302,9 +368,17 @@ export declare interface Barkoder extends EventTarget {
   getTargetZoom: () => number;
   getMaxZoomFactor: () => number;
   isFlashAvailable: () => boolean;
+  getCurrentZoomFactor: () => number;
+  setVibrateOnSuccessEnabled: (enabled: boolean) => number;
+  isVibrateOnSuccessEnabled: () => boolean;
+  setPerformanceCallback: (callback: ((fps: number, dps: number) => void) | null) => number;
   setCameraResolution: (camRes: CameraResolution) => number;
   setDpsLimit: (dpsLimit: number) => number;
-  setScannerTimeout: (timeout_ms: number) => number;
+  setCameraFrameOptions: (options: CameraFrameOptions) => number;
+  getCameraFrameOptions: () => Required<CameraFrameOptions>;
+  setCameraAspectRatio: (aspect: "16:9" | "4:3" | "auto") => number;
+  getCameraAspectRatio: () => "16:9" | "4:3" | "auto";
+  setScannerTimeout: (timeout: number) => number;
   setContinuous: (continuous: boolean) => number;
   setBeepOnSuccessEnabled: (beepEnabled: boolean) => number;
   setStopOnCameraInitEnabled: (stopOnCameraInitEnabled: boolean) => number;
@@ -312,11 +386,11 @@ export declare interface Barkoder extends EventTarget {
   getCameraResolution: () => number;
   getContinuous: () => boolean;
   isBeepOnSuccessEnabled: () => boolean;
-  applyTemplate: (templateFile: string, templateMode: string) => Promise<{ returnValue: number, error?: { name: string, message: string } }>;
-  startScanner: (resultCallback?: (result: BKResult) => void) => void;
+  applyTemplate: (templateFile: string | object, templateMode: string) => Promise<{ returnValue: number, error?: { name: string, message: string } }>;
+  startScanner: (resultCallback?: (result: BKResult) => void) => Promise<void>;
   stopScanner: () => void;
   setCameraId: (id: string) => void;
-  getActiveCamera: () => string | null;
+  getActiveCamera: () => { id: string, label: string } | null | undefined;
   getCameras: () => Promise<{ id: string, label: string }[]>;
   setPauseDecoding: (pause: boolean) => void;
   setLocationLineColor: (color: string) => void;
@@ -355,12 +429,17 @@ export declare interface Barkoder extends EventTarget {
   getHeaderHeight: () => number;
   getLocationTransitionSpeed: () => number;
   getResultDisappearanceDelayMs: () => number;
-  getDoubleTapToFreezeEnabled: () => boolean;
+  isDoubleTapToFreezeEnabled: () => boolean;
   getARMode: () => number;
   getHeaderShowMode: () => number;
   getLocationType: () => number;
   getHeaderTextColorSelected: () => string;
   getHeaderTextColorNonSelected: () => string;
+  freezeScanning: () => number;
+  unfreezeScanning: () => number;
+  isScanningFrozen: () => boolean;
+  selectVisibleBarcodes: () => number;
+  resetARCache: () => number;
   getRoiLineColor: () => string;
   getRoiOverlayBackgroundColor: () => string;
   getRoiLineWidth: () => number;
@@ -375,6 +454,13 @@ export declare interface Barkoder extends EventTarget {
   isLocationInPreviewEnabled: () => boolean;
   scanFromLocalFileSystem: (input: FileList, result_callback: (result: BKResult) => void) => void;
   getVersion: () => { barkoderWebVersion: string, barkoderVersion: string, barkoderFullVersion: string };
+  getLicenseInfo: () => LicenseInfo;
+  isBarcodeTypeLicensed: (decoder: Decoders | number) => boolean | -1;
+
+  addEventListener(type: "licenseCheck", listener: (event: CustomEvent<LicenseInfo>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions): void;
+  removeEventListener(type: "licenseCheck", listener: (event: CustomEvent<LicenseInfo>) => void, options?: boolean | EventListenerOptions): void;
+  removeEventListener(type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | EventListenerOptions): void;
 }
 
-export declare function initialize(key: string, options?: { maxThreads?: number, wasmPath?: string, obtainVersionedBinary?: boolean, useMainThreadOnly?: boolean }): Promise<Barkoder>;
+export declare function initialize(key: string, options?: { maxThreads?: number, wasmPath?: string, obtainVersionedBinary?: boolean, useMainThreadOnly?: boolean, canvasPreview?: boolean, licenseServerTimeout?: number, licenseLateResponseEnabled?: boolean, deviceId?: string }): Promise<Barkoder>;

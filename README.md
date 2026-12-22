@@ -2,7 +2,7 @@
 
 This is an example of how to integrate WebAssembly (WASM) into a React.js project. The integration process allows you to use WASM modules for faster execution of code in the browser, providing an enhanced user experience.
 
-TL/DR need to see demo in action: [barKoder React WASM Demo](https://dev2.afk.mk/react-wasm-demo/build/).
+TL/DR need to see demo in action: [barKoder React WASM Demo](https://barkoder.com/react-wasm-demo).
 
 ## Features
 
@@ -49,6 +49,33 @@ cd app-name
 npm install barkoder-wasm
 ```
 
+### Load the SDK as its own script
+
+Load `barkoder-umd.js` with a `<script>` tag rather than importing it into your bundle. The SDK builds its worker from the
+text of its own functions, and a bundler's minifier renames them, so a production build fails with
+`ReferenceError: ... is not defined`. Copy the script and both wasm files from `node_modules/barkoder-wasm` into
+`public/static/js` before you build or start (this project's `prebuild` script does it), and load the script in
+`public/index.html`:
+
+```html
+<script src="%PUBLIC_URL%/static/js/barkoder-umd.js"></script>
+```
+
+The script publishes `window.BarkoderSDK` once its module is ready, so wait for it before you initialize:
+
+```javascript
+const loadBarkoderSDK = () =>
+  new Promise((resolve, reject) => {
+    const started = Date.now();
+    const wait = () => {
+      if (window.BarkoderSDK) resolve(window.BarkoderSDK);
+      else if (Date.now() - started > 30000) reject(new Error("The barKoder SDK did not load."));
+      else setTimeout(wait, 50);
+    };
+    wait();
+  });
+```
+
 ### index.js file:
 
 ```javascript
@@ -65,7 +92,6 @@ root.render(<SampleApp />);
 
 ```javascript
 import React, { useState, useEffect, useMemo } from "react";
-import BarkoderSDK from "barkoder-wasm";
 
 const [isInitialized, setIsInitialized] = useState(false);
 const [Barkoder, setBarkoder] = useState(null);
@@ -105,7 +131,9 @@ const readTemplate = async () => {
 
  useEffect(() => {
     const initializeBarkoder = async () => { 
-      const Barkoder = await BarkoderSDK.initialize("YOUR_LICENCE_KEY");
+      const BarkoderSDK = await loadBarkoderSDK();
+      // wasmPath is the folder with barkoder.wasm and barkoder_nosimd.wasm: each build loads its own file
+      const Barkoder = await BarkoderSDK.initialize("YOUR_LICENSE_KEY", { wasmPath: "./static/js/" });
       setIsInitialized(true);
       Barkoder.setEnabledDecoders(
         Barkoder.constants.Decoders.QR,
@@ -306,9 +334,9 @@ As mentioned to see this code in action on a live web server you can try [barKod
 
 [barKoder SDK](https://barkoder.com) uses a license to operate.
 
-Running the barKoder Barcode Scanner SDK without a valid trial or production license will result in all successful barcode scan results being partially masked with asterisks (*). Don't worry, though! You can easily get a trial license by registering on the barKoder Portal and using the self-service [Evaluation License Generation](https://barkoder.com/request-quote).
+Running the barKoder Barcode Scanner SDK without a valid trial or production license will result in all successful barcode scan results being partially masked with asterisks (*). Don't worry, though! You can easily get a trial license by registering on the barKoder Portal and using the self-service [Evaluation License Generation](https://barkoder.com/trial).
 
-Each trial license is valid for 30 days and can be used on up to 50 devices.
+Each trial license is valid for 30 days and can be used on up to 25 devices.
 
 If you are interested in a Vue.JS build you can check [WASM DEMO](https://github.com/barKoderSDK/barkoder-wasm-demo).
 
