@@ -11,12 +11,6 @@
     -->
     <link rel="manifest" href="./manifest.json" />
     <title>barKoder React Web SDK sample</title>
-    <!--
-      The barKoder Web SDK as its own script, not through the bundle: it builds its worker from the text of its own
-      functions, which a bundler's minifier renames ("ReferenceError: ... is not defined" in production builds).
-      npm run build and npm start copy it to public/static/js from node_modules/barkoder-wasm.
-    -->
-    <script src="./static/js/barkoder-umd.js"></script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

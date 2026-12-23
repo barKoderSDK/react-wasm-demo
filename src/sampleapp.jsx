@@ -3,19 +3,7 @@ import BarcodeOptions from "./components/BarcodeOptions";
 import BarcodeResultBox from "./components/BarcodeResultBox";
 import { IoIosFlash, IoIosFlashOff } from "react-icons/io";
 import { CiZoomIn, CiZoomOut  } from "react-icons/ci";
-
-// The SDK is loaded by public/index.html as its own script (see the note there); it publishes window.BarkoderSDK once its
-// module is ready.
-const loadBarkoderSDK = () =>
-  new Promise((resolve, reject) => {
-    const started = Date.now();
-    const wait = () => {
-      if (window.BarkoderSDK) resolve(window.BarkoderSDK);
-      else if (Date.now() - started > 30000) reject(new Error("The barKoder SDK did not load."));
-      else setTimeout(wait, 50);
-    };
-    wait();
-  });
+import BarkoderSDK from "barkoder-wasm";
 
 const SampleApp = () => {
   const [Barkoder, setBarkoder] = useState(null);
@@ -555,7 +543,6 @@ const SampleApp = () => {
   useEffect(() => {
     const initializeBarkoder = async () => {
       
-      const BarkoderSDK = await loadBarkoderSDK();
       // wasmPath is the folder: each build loads its own file from it (barkoder.wasm, or barkoder_nosimd.wasm where the
       // browser has no SIMD)
       const Barkoder = await BarkoderSDK.initialize("YOUR_LICENSE_KEY", {

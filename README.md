@@ -49,31 +49,15 @@ cd app-name
 npm install barkoder-wasm
 ```
 
-### Load the SDK as its own script
+### Import the SDK
 
-Load `barkoder-umd.js` with a `<script>` tag rather than importing it into your bundle. The SDK builds its worker from the
-text of its own functions, and a bundler's minifier renames them, so a production build fails with
-`ReferenceError: ... is not defined`. Copy the script and both wasm files from `node_modules/barkoder-wasm` into
-`public/static/js` before you build or start (this project's `prebuild` script does it), and load the script in
-`index.html`:
-
-```html
-<script src="./static/js/barkoder-umd.js"></script>
-```
-
-The script publishes `window.BarkoderSDK` once its module is ready, so wait for it before you initialize:
+From barKoder Web SDK 1.7.6, import the SDK into your app as any other package; a bundler's production build (Vite,
+webpack, esbuild) no longer breaks it. The two wasm files are served from your app's `public` folder: copy them from
+`node_modules/barkoder-wasm` into `public/static/js` before you build or start (this project's `prebuild` script does
+it), and give that folder to `initialize` as `wasmPath`.
 
 ```javascript
-const loadBarkoderSDK = () =>
-  new Promise((resolve, reject) => {
-    const started = Date.now();
-    const wait = () => {
-      if (window.BarkoderSDK) resolve(window.BarkoderSDK);
-      else if (Date.now() - started > 30000) reject(new Error("The barKoder SDK did not load."));
-      else setTimeout(wait, 50);
-    };
-    wait();
-  });
+import BarkoderSDK from "barkoder-wasm";
 ```
 
 ### index.jsx file:
@@ -131,7 +115,6 @@ const readTemplate = async () => {
 
  useEffect(() => {
     const initializeBarkoder = async () => { 
-      const BarkoderSDK = await loadBarkoderSDK();
       // wasmPath is the folder with barkoder.wasm and barkoder_nosimd.wasm: each build loads its own file
       const Barkoder = await BarkoderSDK.initialize("YOUR_LICENSE_KEY", { wasmPath: "./static/js/" });
       setIsInitialized(true);
