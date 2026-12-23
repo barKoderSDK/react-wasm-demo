@@ -1,220 +1,118 @@
-# barKoder Barcode Scanner Web SDK 
-## Enterprise-grade barcode scanner SDK for the Web
+# barKoder Web Barcode Scanner SDK
 
-The [barKoder Barcode Scanner SDK](https://barkoder.com/barcode-scanner-sdk) will fully transform the user's smartphones and tablets that deploy your Enterprise and Consumer apps into rugged barcode scanning devices without the need to procure and maintain expensive and sluggish hardware devices that have a very short life span.
+Add enterprise-grade barcode scanning to **websites and web apps** with the official barKoder Web SDK. The barKoder scanning engine runs in the browser as WebAssembly, so a page can scan from the device camera or from images with nothing to install, on desktops, phones and tablets alike.
 
-Even though the barKoder barcode scanner SDK is a relatively new product, it is already more advanced than other competitor API's. Its robust barcode reading engine can be used to read the content of the most widely used barcodes with lightning fast speed and unprecedented recognition rate:
-
-1D - [Codabar](https://barkoder.com/barcode-types/codabar), [Code 11](https://barkoder.com/barcode-types/code-11), [Code 25](https://barkoder.com/barcode-types/code-25), [Code 39](https://barkoder.com/barcode-types/code-39), [Code 93](https://barkoder.com/barcode-types/code-93), [Code 128](https://barkoder.com/barcode-types/code-128), [EAN-8](https://barkoder.com/barcode-types/ean-upc-code), [EAN-13](https://barkoder.com/barcode-types/ean-upc-code), [Interleaved 2 of 5](https://barkoder.com/barcode-types/code-25), [ITF-14](https://barkoder.com/barcode-types/code-25), [MSI Plessey](https://barkoder.com/barcode-types/msi-plessey), [Pharmacode](https://barkoder.com/barcode-types/code-32), [Telepen](https://barkoder.com/barcode-types/telepen), [UPC-A](https://barkoder.com/barcode-types/ean-upc-code) & [UPC-E](https://barkoder.com/barcode-types/ean-upc-code)
-2D - [Aztec Code](https://barkoder.com/barcode-types/aztec), [Aztec Compact](https://barkoder.com/barcode-types/aztec), [Data Matrix](https://barkoder.com/barcode-types/data-matrix), [DotCode](https://barkoder.com/barcode-types/dotcode), [PDF417](https://barkoder.com/barcode-types/pdf417), [Micro PDF417](https://barkoder.com/barcode-types/pdf417), [QR Code](https://barkoder.com/barcode-types/qr-code) & [Micro QR Code](https://barkoder.com/barcode-types/qr-code)
-
-The [barKoder SDK](https://barkoder.com/) features multiple algorithms that handle a wide variety of barcode scanning scenarios with unprecedented performance in terms of speed and success rate: 
-* [DPM Mode](https://barkoder.com/dpm-barcode-scanner-sdk) - Specially designed scanning template for decoding Data Matrix barcodes engraved using any Direct Part Marking (DPM) technique;
-* [MatrixSight](https://barkoder.com/matrixsight) - Proprietary algorithm that can successfully scan QR Codes or Data Matrix barcodes even when they are missing their finder, timing and/or alignment patterns, even part of the data elements;
-* [Segment Decoding](https://barkoder.com/segment-decoding) - The advanced barcode localization techniques implemented into the barKoder SDK grants an ability to recognize 1D barcodes that have significant deformations along their Z axis, getting especially handy when trying to recognize barcodes found on test tubes, bottles and other surfaces with rounded, curved, hollowed or otherwise irregular shapes;
-* [VIN Barcode Scanning Mode](https://barkoder.com/vin-scanning-mode) - The most advanced VIN barcode scanning mode on the market, utilizing all the special algorithms of the barKoder SDK leading to the ultimate scanning experience of any kind of barcodes used for embedding Vehicle Identification Numbers, including Code 39, Code 128, QR Code and Data Matrix;
-* [DeBlur Mode](https://barkoder.com/deblur-mode) - Whether there's lens, motion or focus blur present in EAN or UPC barcodes, the barKoder DeBlur Mode alleviates it fully and doesn't allow the scanning experience to suffer;
-* [PDF417-LineSight](https://barkoder.com/pdf417-linesight) - The robust PDF417 barcode scanner SDK that is offered by barKoder can detect even the most severely damaged PDF417 codes, including missing their start and stop patterns, stop row indicators or even entire data columns, making it the sublime choice for apps that need to reliably scan US or Canadian driver's licenses, South African vehicle license discs or driver's licenses, as well as various types of ID's such as Military, Argentinian, Colombian or South African Smart ID Cards.
-* [Batch MultiScan](https://barkoder.com/batch-multiscan) - The Batch MultiScan feature of the barKoder Barcode Scanner SDK for mobile apps and websites, will enable your users to decode multiple barcodes regardless of their type or size in one go. The barKoder API covers all common 1D and 2D barcode symbologies, enabling intuitive and fast data capture while delivering an accuracy of at least 99%, even under the most difficult scanning conditions. Whether in inventory counting, on the last mile or in manufacturing, our fast and accurate Batch MultiScan algorithm greatly increases efficiency and helps create friction-less internal and external processes. The Batch MultiScan works with smartphones, tablets and industrial cameras, enabling true mobility wherever it’s applied.									 
-
-You can check out our free demo app Barcode Scanner by barKoder available both via [Apple App Store](https://apps.apple.com/us/app/barkoder-scanner/id6443715409?uo=2) & [Google Play Store](https://play.google.com/store/apps/details?id=com.barkoder.demoscanner).
+barKoder supports the common 1D and 2D symbologies together with advanced modes for difficult real-world barcodes, multi-code capture and augmented-reality overlays.
 
 
-## Trial License
+## Quick links
 
-If you run the barKoder Barcode Scanner SDK without a valid trial or production license, all results upon successful barcode scans will be partially masked by asterisks (*). You can get a trial license simply by [registering on the barKoder Portal](https://barkoder.com/register) and utilizing the self-service for [Evaluation License Generation](https://barkoder.com/spr/new)! Each trial license will be good for an initial duration of 30 days and can be deployed to up to 25 devices. For any custom requirements, contact our sales team via sales@barkoder.com
+- **Web Barcode Scanner SDK:** [https://barkoder.com/barcode-scanner-sdk/platforms/wasm](https://barkoder.com/barcode-scanner-sdk/platforms/wasm)
+- **Web SDK documentation:** [https://barkoder.com/docs/v1/barkoder-web-sdk](https://barkoder.com/docs/v1/barkoder-web-sdk)
+- **Installation guide:** [https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-guide-installation](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-guide-installation)
+- **Examples:** [https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-examples](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-examples)
+- **API reference:** [https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference)
+- **Constants (`Barkoder.constants`):** [https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#enums](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#enums)
+- **Common pitfalls:** [https://barkoder.com/docs/v1/barkoder-web-sdk/wasm-most-common-pitfalls](https://barkoder.com/docs/v1/barkoder-web-sdk/wasm-most-common-pitfalls)
+- **Live demo:** [https://barkoder.com/react-wasm-demo](https://barkoder.com/react-wasm-demo) (source: [https://github.com/barKoderSDK/react-wasm-demo](https://github.com/barKoderSDK/react-wasm-demo))
+- **Free trial:** [https://barkoder.com/trial](https://barkoder.com/trial)
 
-Note that a trial license is only supposed to be utilized in a development or staging environment.
+## Key capabilities
 
-## Free Developer Support
+Depending on the license and configuration, the SDK supports capabilities such as:
 
-Our support is completely free for integration or testing purposes and granted through the [barKoder Portal](https://barkoder.com/login). After registering and logging into your account, you only need to submit a [Support Issue](https://barkoder.com/issues) form. Alternatively, you can contact us by email via support@barkoder.com.
+- 30+ 1D and 2D barcode symbologies, including QR Code, Data Matrix, PDF417, Code 128, Code 39, EAN/UPC, Aztec, DotCode, GS1 DataBar, MaxiCode and postal codes
+- [Direct Part Marking (DPM) scanning](https://barkoder.com/barcode-scanner-sdk/dpm) for Data Matrix and QR codes marked on metal, plastic and other industrial surfaces
+- [Batch MultiScan](https://barkoder.com/barcode-scanner-sdk/batch-multiscan) for decoding multiple barcodes in a single camera view
+- [AR mode](https://barkoder.com/barcode-scanner-sdk/augmented-reality): live overlays on the barcodes in the camera view
+- [VIN barcode scanning](https://barkoder.com/barcode-scanner-sdk/vin-scanning), [DeBlur](https://barkoder.com/barcode-scanner-sdk/deblur), [MatrixSight](https://barkoder.com/barcode-scanner-sdk/matrixsight), [Segment Decoding](https://barkoder.com/barcode-scanner-sdk/segment-decoding) and [PDF417-LineSight](https://barkoder.com/barcode-scanner-sdk/pdf417-linesight) for damaged, deformed and blurry barcodes
+- [Data parsers](https://barkoder.com/barcode-scanner-sdk/data-parsers) for GS1, AAMVA (US/Canadian driver's licenses), South African driver's licenses and boarding passes
+- Continuous scanning, image scanning and a configurable region of interest
+- On-device decoding: camera frames and images stay in the browser
 
 ## Requirements
 
-WebAssembly is a type of code that can be run in modern web browsers — it is a low-level assembly-like language with a compact binary format that runs with near-native performance and is designed to run alongside JavaScript. The following requirements need to be met:
+- **Browser:** Chrome 67+, Firefox 69+, Edge 79+, Safari 14+, iOS Safari 14+. Browsers with WebAssembly SIMD load `barkoder.wasm`; the others (such as Safari before 16.4) load `barkoder_nosimd.wasm`.
+- **HTTPS** (or `localhost`): browsers only give camera access to secure pages, and the user must allow the camera.
+- **Server:** serve the `.wasm` files with the MIME type `application/wasm`.
 
-1. **Client:**
-   - Chrome 67+, Firefox 69+, Edge 79+, Safari 14+, iOS Safari 14+
-   - Camera usage permission (if using startScanner)
-2. **Server:**
-   - HTTPS, MIME type for wasm files
+## Installation
 
-## Install
+Install from npm:
 
 ```bash
-	npm install barkoder-wasm
+npm install barkoder-wasm
 ```
 
-## Install Manually
-If you would like to install from a local folder you will need to follow these steps:
+or copy the package's files into your site. Keep the JavaScript and the `.wasm` files of one release together: the JavaScript carries the glue code for its own wasm, so it will not work with a wasm from another release, or the reverse.
 
-- Download zip
-- Unpack zip file
-- Rename folder to your liking
-- Paste the folder in app directory i.e. **myApp/barkoder-wasm** (this is the new name of the download module folder)
-- Finally in your cli (within your app's directory):
-```bash
-	npm install "./barkoder-wasm"
-```
+By default the SDK loads the `.wasm` files from the page's own directory. To keep them elsewhere, pass their folder as `wasmPath` (below). With a bundler, `require('barkoder-wasm')` (or `import`) brings in the JavaScript only: copy the two `.wasm` files to the folder your site serves (for example `public/`).
 
-## Using the SDK
-### Browser
+## Quick start
 
-Copy both barkoder-umd.js and barkoder.wasm to your page's directory.
-
-Include the barkoder-umd.js script:
 ```html
-	<script type="text/javascript" src="barkoder-umd.js"></script>
+<div id="barkoder-container" style="width: 100%; height: 400px;"></div>
+<button id="scan">Scan</button>
+
+<script src="barkoder-umd.js"></script>
+<script>
+	let Barkoder;
+
+	BarkoderSDK.initialize("your_license_key_here").then((sdk) => {
+		Barkoder = sdk;
+		const Decoders = Barkoder.constants.Decoders;
+		Barkoder.setEnabledDecoders(Decoders.QR, Decoders.Datamatrix, Decoders.Code128, Decoders.Ean13, Decoders.PDF417);
+		Barkoder.setDecodingSpeed(Barkoder.constants.DecodingSpeed.Normal);
+	}).catch((error) => console.error("barKoder:", error));
+
+	document.getElementById("scan").addEventListener("click", () => {
+		Barkoder.startScanner((result) => {
+			if (result.resultsCount > 0) alert(result.barcodeTypeName + "\n" + result.textualData);
+		});
+	});
+</script>
 ```
 
-### CommonJS
+- `startScanner()` shows the camera in the element with the id `barkoder-container`. Give that element a size; without one the SDK falls back to half the window. `stopScanner()` stops the camera.
+- To decode an image instead: `const result = await Barkoder.scanImage("photo.jpg");`, or `scanFromLocalFileSystem(fileInput.files, callback)` for files the user picks.
+- With more than one barcode in a result (see `setMaximumResultsCount`), they are in `result.results`.
+- `initialize()` is called once per page. It rejects with a name such as `"WasmDownloadError"` (the `.wasm` file could not be downloaded: wrong path or MIME type), `"WasmLoadError"` or `"LicenseKeyError"`.
 
-Copy barkoder.wasm to your page's directory (i.e. dist).
+For framework integrations, see the [React](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-examples/reactjs-integration-example-wasm), [Angular](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-examples/angular-integration-example-wasm) and [Next.js](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-examples/barkoder-web-sdk-nextjs-integration) examples.
 
-Require the UMD Module:
+## Configuration
 
-```js
-	var BarkoderSDK = require('barkoder-wasm');
-```
+`BarkoderSDK.initialize(key, options)` takes these options:
 
-Then,
+| Option | What it does |
+| --- | --- |
+| `wasmPath` | Where the `.wasm` files are. A folder (`"lib/"`, or `"lib/?v=2"` with a cache-busting query) is where each file is loaded from under its own name, with the query carried over (`lib/barkoder.wasm?v=2`, `lib/barkoder_nosimd.wasm?v=2`). A path with `.wasm` in it is one file, used for every browser: browsers without WebAssembly SIMD can't start then, so prefer the folder. |
+| `obtainVersionedBinary` | Adds `?v=<version>` to the `.wasm` URL, so browsers fetch the new file after an update. |
+| `maxThreads`, `useMainThreadOnly` | The number of decoder workers (1 to 4, at most the device's cores), or decoding on the page's own thread with no workers. |
+| `canvasPreview` | `true` / `false` turns the canvas camera preview on or off (by default it is used on iOS only). |
+| `licenseServerTimeout`, `licenseLateResponseEnabled` | How long `initialize()` waits for the license server (1 to 60 s, default 1), and whether a later answer is still applied (then the `"licenseCheck"` event fires). |
+| `deviceId` | Your own name for the device (a station name, an MDM serial), shown in the barKoder portal next to the device's id. |
 
- - In your js file:
-```js
-async function barkoderInit () {
-	var Barkoder = await BarkoderSDK.initialize("your_license_key_here");
-	
-	//enable symbologies you'd like to scan
-	Barkoder.setEnabledDecoders(
-		Barkoder.constants.Decoders.QR,
-		Barkoder.constants.Decoders.Ean8,
-		Barkoder.constants.Decoders.PDF417
-	);
-	
-	//change any additional settings
-	Barkoder.setCameraResolution(Barkoder.constants.CameraResolution.FHD);
-	Barkoder.setDecodingSpeed(Barkoder.constants.DecodingSpeed.Normal);
-}
+After `initialize()`, settings are made on the returned `Barkoder` object: one call per setting, all at once with `configureBarkoder()`, or from a JSON template with `applyTemplate()`. See the [API reference](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference), its [templates section](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#applytemplate), the [result fields](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#result-models), [extra metadata in results](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference/extra-metadata-in-results) and the [AR mode example](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-examples/how-to-enable-ar-mode). `barkoder-umd.d.ts` declares every call of this release.
 
-barkoderInit(); //using await requires an async method
-```
+## Trial license
 
- - In your HTML file add a div with barkoder-container id:
-```html
-	<div id="barkoder-container" style="width: 500px; height: 300px;"></div> 
-```
-Additionally add style for size, position, background color, etc.
-Note that the container element needs to have a defined size, otherwise the SDK will set half the window size as fallback.
+You can evaluate barKoder in your own application with a free trial license (30 days, up to 25 devices):
 
- - Finally, you are ready to scan:
-```js
-	let callbackMethod = (result)=>alert(result.barcodeTypeName + '\n' + result.textualData);
+**[Get a free barKoder SDK trial](https://barkoder.com/trial)**
 
-	Barkoder.startScanner(callbackMethod);
-	Barkoder.stopScanner();
+The SDK can be initialized without a valid license for integration testing, but results are then partially masked: the text starts with "(Unlicensed)" and shows only part of the data. `Barkoder.getLicenseInfo()` and `Barkoder.isBarcodeTypeLicensed()` tell whether scanning is licensed.
 
-	Barkoder.scanImage('test.png', callbackMethod);
-```
+Do not publish a trial license in a production application or public source repository.
 
-<br>
+## Support
 
-## API
+Need help with integration or testing?
 
-* [`initialize(key: string): Promise<object>`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference)
+- Documentation: [https://barkoder.com/docs/v1/home](https://barkoder.com/docs/v1/home)
+- Technical support: [support@barkoder.com](mailto:support@barkoder.com)
+- Sales and licensing: [sales@barkoder.com](mailto:sales@barkoder.com)
 
-The initialize method must be called first. After it completes, it returns an object with the following members:
+## License
 
-* [`constants: object`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#barkoder-constants)
-* [`startScanner(resultCallback?: function): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#startscanner-resultcallback-function-number)
-* [`stopScanner()`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#stopscanner)
-* [`scanImage(imageUri: string, resultCallback?: function)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#scanimage-imageuri-string-resultcallback-function)
-* [`scanFromLocalFileSystem(input: string, resultCallback: function): void`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#scanfromlocalfilesystem)
-* [`setPauseDecoding(pause: boolean)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setpausedecoding-pause-boolean)
-* [`setRegionOfInterest(left: number, top: number, width: number, height: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setregionofinterest-left-number-top-number-width-number-height-number)
-* [`setCameraResolution(cameraResolution: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcameraresolution-cameraresolution-number)
-* [`getCameras(): Promise<object>`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getcameras)
-* [`setCameraId(cameraId: string)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcameraid-cameraid-string)
-* [`setFlashEnabled(flashEnabled: boolean): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setflashenabled-flashenabled-boolean-number)
-* [`setZoomEnabled(zoomEnabled: boolean): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setzoomenabled-zoomenabled-boolean-number)
-* [`setCloseEnabled(closeEnabled: boolean): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcloseenabled-closeenabled-boolean-number)
-* [`setCameraPickerEnabled(cameraPickerEnabled: boolean): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcamerapickerenabled-camerapickerenabled-boolean-number)
-* [`changeFlashState()`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#changeflashstate)
-* [`changeZoomState()`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#changezoomstate)
-* [`setContinuous(continuous: boolean): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcontinuous-continuous-boolean-number)
-* [`setScannerTimeout(timeout: number): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setscannertimeout-timeout-number)
-* [`setDpsLimit(setDpsLimit: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setdpslimit)
-* [`applyTemplate(templateFile: string, templateMode: string)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#applytemplate-templatefile-string-templatemode-string)
-* [`setLengthRange(decoder: number, minimumLength: number, maximumLength: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setlengthrange-decoder-number-minimumlength-number-maximumlength-number)
-* [`setCode11ChecksumType(code11ChecksumType: number): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcode11checksumtype-code11checksumtype-number-number)
-* [`setCode39ChecksumType(code39ChecksumType: number): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcode39checksumtype-code39checksumtype-number-number)
-* [`setMsiChecksumType(msiChecksumType: number): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setmsichecksumtype-msichecksumtype-number-number)
-* [`setDatamatrixDpmModeEnabled(dpmModeEnabled: boolean): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setdatamatrixdpmmodeenabled-dpmmodeenabled-boolean-number)
-* [`setEncodingCharacterSet(encodingCharacterSet: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setencodingcharacterset-encodingcharacterset-number)
-* [`setDecodingSpeed(decodingSpeed: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setdecodingspeed)
-* [`setEnabledDecoders(...args: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setenableddecoders-args-number)
-* [`setFormatting(formatting: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setformatting)
-* [`setMulticodeCachingEnabled(multicodeCachingEnabled: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setmulticodecachingenabled-multicodecachingenabled-number)
-* [`setMulticodeCachingDuration(multicodeCachingDuration: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setmulticodecachingduration-multicodecachingduration-number)
-* [`setMaximumResultsCount(maximumResultsCount: number): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setmaximumresultscount)
-* [`setDuplicatesDelayMs(duplicatesDelayMs: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setduplicatesdelayms-duplicatesdelayms-number)
-* [`setUpcEanDeblur(deblur: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setupceandeblur-deblur-number)
-* [`setEnableMisshaped1D(enableMisshaped1D: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setenablemisshaped1d-enablemisshaped1d-number)
-* [`setEnableVINRestrictions(enableVINRestrictions: number)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setenablevinrestrictions-enablevinrestrictions-number)
-* [`getVersion(): { barkoderWebVersion: string, barkoderVersion: string, barkoderFullVersion: string }`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getversion-barkoderwebversion-string-barkoderversion-string-barkoderfullversion-string)
-* [`getRegionOfInterest(): { x:number, y:number, width: number, height: number }`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getregionofinterest-x-number-y-number-width-number-height-number)
-* [`getDecodingSpeed(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getdecodingspeed)
-* [`getFormatting(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getformatting)
-* [`getMaximumResultsCount(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getmaximumresultscount)
-* [`getDuplicatesDelayMs(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getduplicatesdelayms)
-* [`getUpcEanDeblur(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getupceandeblur-number)
-* [`getEnableMisshaped1D(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getenablemisshaped1d-number)
-* [`getEnableVINRestrictions(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getenablevinrestrictions-number)
-* [`getLocationLineColor(): string`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getlocationlinecolor-string)
-* [`getLocationLineWidth(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getlocationlinewidth-number)
-* [`getRoiLineColor(): string`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getroilinecolor-string)
-* [`getRoiLineWidth(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getroilinewidth-number)
-* [`isRegionOfInterestVisible(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#isregionofinterestvisible-boolean)
-* [`isImageResultEnabled(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#isimageresultenabled-boolean)
-* [`isLocationInPreviewEnabled(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#islocationinpreviewenabled-boolean)
-* [`setRoiLineColor(lineColor: string): void`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setroilinecolor)
-* [`setRoiLineWidth(lineWidth: number): void`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setroilinewidth)
-* [`setImageResultEnabled(enabled: boolean): void`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setimageresultenabled)
-* [`setLocationInPreviewEnabled(enabled: boolean): void`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setlocationinpreviewenabled)
-* [`setRegionOfInterestVisible(visible: boolean): void`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setregionofinterestvisible)
-* [`configureBarkoder(barkoderConfig: BarkoderConfig)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#configurebarkoder)
-* [`isBarcodeTypeEnabled(barcodeType: number): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#isbarcodetypeenabled)
-* [`setBarcodeTypeEnabled(barcodeType: number, enabled: boolean): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setbarcodetypeenabled)
-* [`getBarcodeTypeLengthRange(barcodeType: number): [mix: number, max: number]`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getbarcodetypelengthrange)
-* [`getMulticodeCachingEnabled(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getmulticodecachingenabled)
-* [`getMulticodeCachingDuration(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getmulticodecachingduration)
-
-* [`setBeepOnSuccessEnabled(enabled: boolean)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setbeeponsuccessenabled)
-* [`getActiveCamera(): string`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getactivecamera)
-* [`setQRDpmModeEnabled(enabled: boolean)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setqrdpmmodeenabled)
-* [`setQRMicroDpmModeEnabled(enabled: boolean)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setqrmicrodpmmodeenabled)
-* [`getDatamatrixDpmModeEnabled(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getdatamatrixdpmmodeenabled)
-* [`setBarcodeThumbnailOnResultEnabled(enabled: boolean)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setbarcodethumbnailonresultenabled)
-* [`isBarcodeThumbnailOnResultEnabled(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#isbarcodethumbnailonresultenabled)
-* [`getMaxZoomFactor(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getmaxzoomfactor)
-* [`isFlashAvailable(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#isflashavailable)
-* [`setEnableComposite(enableComposite: boolean)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setenablecomposite)
-* [`getEnableComposite(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getenablecomposite)
-* [`getEnabledDecoders(): number[]`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getenableddecoders)
-* [`setRoiOverlayBackgroundColor(color: string)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setroioverlaybackgroundcolor)
-* [`setLocationInImageResultEnabled(enabled: boolean)`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setlocationinimageresultenabled)
-* [`getRoiOverlayBackgroundColor(): string`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getroioverlaybackgroundcolor)
-* [`isLocationInImageResultEnabled(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#islocationinimageresultenabled)
-* [`setLocationLineColor(color: string): void`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setlocationlinecolor)
-* [`getCameraResolution(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getcameraresolution)
-* [`getEncodingCharacterSet(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getencodingcharacterset)
-* [`getMsiChecksumType(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getmsichecksumtype)
-* [`getCode11ChecksumType(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getcode11checksumtype)
-* [`getCode39ChecksumType(): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getcode39checksumtype)
-* [`getContinuous(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#getcontinuous)
-* [`isBeepOnSuccessEnabled(): boolean`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#isbeeponsuccessenabled)
-* [`setStopOnCameraInitEnabled(stopOnCameraInitEnabled: boolean): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setstoponcamerainitenabled)
-* [`setContainerOptions(containerOptions: { width: number, height: number, overrideSize: boolean, useFallbackSize: boolean }): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcontaineroptions)
-* [`setCustomOption(customOption: string, value: number): number`](https://barkoder.com/docs/v1/barkoder-web-sdk/web-sdk-for-barkoder-api-reference#setcustomoption)
-
-<br>
+This package, including the barKoder scanning engine, is proprietary software of barKoder OOD, licensed under the [barKoder End User License Agreement](https://barkoder.com/eula) (see `LICENSE.txt`). A valid licence key is required; get a free trial key at [barkoder.com/trial](https://barkoder.com/trial).

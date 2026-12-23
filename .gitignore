@@ -1,0 +1,4 @@
+# dependencies, the build and the SDK files the build copies into public/
+node_modules/
+build/
+public/static/

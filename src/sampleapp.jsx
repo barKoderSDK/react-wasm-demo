@@ -1,9 +1,21 @@
 import React, { useState, useEffect, useMemo } from "react";
-import BarkoderSDK from "barkoder-wasm";
 import BarcodeOptions from "./components/BarcodeOptions";
 import BarcodeResultBox from "./components/BarcodeResultBox";
 import { IoIosFlash, IoIosFlashOff } from "react-icons/io";
 import { CiZoomIn, CiZoomOut  } from "react-icons/ci";
+
+// The SDK is loaded by public/index.html as its own script (see the note there); it publishes window.BarkoderSDK once its
+// module is ready.
+const loadBarkoderSDK = () =>
+  new Promise((resolve, reject) => {
+    const started = Date.now();
+    const wait = () => {
+      if (window.BarkoderSDK) resolve(window.BarkoderSDK);
+      else if (Date.now() - started > 30000) reject(new Error("The barKoder SDK did not load."));
+      else setTimeout(wait, 50);
+    };
+    wait();
+  });
 
 const SampleApp = () => {
   const [Barkoder, setBarkoder] = useState(null);
@@ -543,8 +555,11 @@ const SampleApp = () => {
   useEffect(() => {
     const initializeBarkoder = async () => {
       
-      const Barkoder = await BarkoderSDK.initialize("YOUR_LICENCE_KEY", {
-        wasmPath: "./static/js/barkoder.wasm",
+      const BarkoderSDK = await loadBarkoderSDK();
+      // wasmPath is the folder: each build loads its own file from it (barkoder.wasm, or barkoder_nosimd.wasm where the
+      // browser has no SIMD)
+      const Barkoder = await BarkoderSDK.initialize("YOUR_LICENSE_KEY", {
+        wasmPath: "./static/js/",
       });
       setIsInitialized(true);
       Barkoder.setEnabledDecoders(
@@ -631,18 +646,6 @@ const SampleApp = () => {
       }));
     }
   }, [selections.syms, barcodesData]);
-
-  useEffect(() => {
-    if (selections.camera_res) {
-      Barkoder.setCameraResolution(Number(selections.camera_res));
-    }
-  }, [selections.camera_res]);
-
-  useEffect(() => {
-    if (selections.dps && Barkoder) {
-      Barkoder.setDpsLimit(Number(selections.dps));
-    }
-  }, [selections.dps]);
 
   useEffect(() => {
     if (selections.template === "all") {
@@ -747,18 +750,37 @@ const SampleApp = () => {
     }
   }, [Barkoder]);
 
-  Barkoder?.addEventListener("startScanner", function(e) {
-    setFlags(prevFlags => ({
-      ...prevFlags,
-      cammeraLoading: false,
-      cammeraRunning: true
-    }));
-
-    const checkFlash = Barkoder.isFlashAvailable()
-    const checkZoom = Barkoder.getMaxZoomFactor()
-    setIsFlashAvailable(checkFlash)
-    setIsZoomAvailable(checkZoom)  
-  });
+  // once per SDK instance (a listener added while rendering was added again on every render)
+  useEffect(() => {
+    if (!Barkoder) return undefined;
+    const onStart = () => {
+      setFlags((prevFlags) => ({
+        ...prevFlags,
+        cammeraLoading: false,
+        cammeraRunning: true,
+      }));
+      setIsFlashAvailable(Barkoder.isFlashAvailable());
+      setIsZoomAvailable(Barkoder.getMaxZoomFactor());
+    };
+    // the SDK stops the camera by itself after its scanner timeout (60 seconds by default): show the start button again
+    const onTimeout = () => {
+      setIsCameraStarted(false);
+      setFlags((prevFlags) => ({
+        ...prevFlags,
+        mode: "initial",
+        showBox: "",
+        showResultBox: "",
+        cammeraRunning: false,
+        cammeraLoading: false,
+      }));
+    };
+    Barkoder.addEventListener("startScanner", onStart);
+    Barkoder.addEventListener("scannerTimeout", onTimeout);
+    return () => {
+      Barkoder.removeEventListener("startScanner", onStart);
+      Barkoder.removeEventListener("scannerTimeout", onTimeout);
+    };
+  }, [Barkoder]);
 
   return (
     <>

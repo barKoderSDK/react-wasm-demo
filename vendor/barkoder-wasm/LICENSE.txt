@@ -1,32 +1,25 @@
-License Notifications
-===================================================================================
-The barkoder Web SDK is licensed, commercial
-computer software and other proprietary materials of Placeholder LTD EOOD and/or its licensors and
-is subject to the barKoder End-User License Agreement. This agreement, in its most recent form can
-be found here: https://barkoder.com/EULA
-===================================================================================
+barKoder Barcode Scanner SDK
+Copyright (c) barKoder OOD. All rights reserved.
+
+This package, including the barKoder scanning engine and native libraries it
+contains, is proprietary software of barKoder OOD. It is licensed, not sold,
+under the barKoder End User License Agreement:
+
+    https://barkoder.com/eula
+
+You may use it only under that agreement and with a valid barKoder licence
+key. A free trial key is available at https://barkoder.com/trial.
+
+Nothing in this package grants any right to copy, modify, redistribute or
+sublicense the barKoder engine except as the EULA allows.
+
+--------------------------------------------------------------------------------
+Third-party notices
+--------------------------------------------------------------------------------
 Portions of the barKoder Web SDK include components
 that are derived from software subject to a General Public License ("GPL"), Lesser General Public
 License ("LGPL") or other open source license. These components are listed below, including the
 copyright/notice required for their use.
-===================================================================================
-FingerprintJS – Modern & flexible browser fingerprint library
-https://github.com/fingerprintjs/fingerprintjs
-Copyright (c) Valentin Vasilyev, 2015– (valentin.vasilyev@outlook.com)
-Copyright (c) Jonas Haag, 2018– (jonas@lophus.org)
-Copyright (c) FingerprintJS, Inc, 2020- (https://fingerprintjs.com)
-Licensed under the MIT (http://www.opensource.org/licenses/mit-license.php) license.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED. IN NO EVENT SHALL FINGERPRINTJS INC BE LIABLE FOR ANY
-DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
-THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ===================================================================================
 
 kissfft
