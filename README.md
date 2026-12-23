@@ -44,7 +44,7 @@ npm start
 ## Implementation
 
 ```bash
-npx create-react-app app-name
+npm create vite@latest app-name -- --template react
 cd app-name
 npm install barkoder-wasm
 ```
@@ -55,10 +55,10 @@ Load `barkoder-umd.js` with a `<script>` tag rather than importing it into your 
 text of its own functions, and a bundler's minifier renames them, so a production build fails with
 `ReferenceError: ... is not defined`. Copy the script and both wasm files from `node_modules/barkoder-wasm` into
 `public/static/js` before you build or start (this project's `prebuild` script does it), and load the script in
-`public/index.html`:
+`index.html`:
 
 ```html
-<script src="%PUBLIC_URL%/static/js/barkoder-umd.js"></script>
+<script src="./static/js/barkoder-umd.js"></script>
 ```
 
 The script publishes `window.BarkoderSDK` once its module is ready, so wait for it before you initialize:
@@ -76,7 +76,7 @@ const loadBarkoderSDK = () =>
   });
 ```
 
-### index.js file:
+### index.jsx file:
 
 ```javascript
 import React from "react";
@@ -88,7 +88,7 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<SampleApp />);
 ```
 
-### sampleapp.js:
+### sampleapp.jsx:
 
 ```javascript
 import React, { useState, useEffect, useMemo } from "react";
